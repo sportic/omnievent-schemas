@@ -1,8 +1,8 @@
 # OmniEvent endurance event and registration architecture
 
-**Status: Phase 1 proposal — not approved for implementation.** This architecture is a language-independent exchange-model recommendation based on the evidence in [platform-models.md](research/platform-models.md) and [crosswalk.md](crosswalk.md). It does not assert that any platform implements the proposed fields.
+**Status: implemented by the v2 schemas** in [`dist/v2/`](../dist/v2/), described in [the v2 format](v2.md) and [publishing](publishing.md). Where this page and the schemas differ, the schemas win. The JSON-LD projection and the platform adapters below are not built yet. This architecture is a language-independent exchange-model recommendation based on the evidence in [platform-models.md](research/platform-models.md) and [crosswalk.md](crosswalk.md). It does not assert that any platform implements the proposed fields.
 
-## Current repository architecture (verified)
+## Current repository architecture before v2 (verified)
 
 - `structure/Event.php`, `Race.php` and `Course.php` are the source classes used by `generate/all.php` to write `dist/{event,race,course}/schema.json`. They set JSON Schema Draft-07, `id`, properties, formats, required fields, enums and `$ref`s. The published schema references point to raw files on the `main` branch.
 - Current Event requires `name`, `startDate` and `eventStatus`; start/end dates use JSON Schema `format: date`. Its optional `races` array references the Race schema. Race requires `name`; `startTime` is `date-time`; `participation` defaults to `solo` and allows `solo`, `team`, `relay`. Course has optional `topology` only.
@@ -91,7 +91,7 @@ Retain canonical `races[]` for the endurance-specific child collection and backw
 
 The canonical exchange document is ordinary JSON validated by the published OmniEvent JSON Schema. It is **not JSON-LD** and has no required `@context`, `@type`, or `@id`. Use separate versioned schema URIs and identify format version with a schema reference or explicit `schemaVersion`; finalize one convention in the schema ADR before implementation. Keep the current Draft-07 schemas addressable for existing consumers. Draft-07 remains a proposed first expanded-schema target because it matches the repository and broad validator availability; add a future-schema evaluation gate rather than mixing drafts in one contract.
 
-Basic shape (proposed fields; not yet implemented):
+Basic shape:
 
 ```json
 {

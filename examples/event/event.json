@@ -1,7 +1,7 @@
 {
   "name" : "World Marathon",
-  "startDate": "",
-  "endDate": "",
+  "startDate": "2027-04-04",
+  "endDate": "2027-04-04",
   "eventStatus": "EventScheduled",
   "races" : [
     {

@@ -10,6 +10,8 @@ theme: minima
 header_pages:
   - index.md
   - research.md
+  - v2.md
+  - publishing.md
   - schemas.md
   - inspiration.md
 

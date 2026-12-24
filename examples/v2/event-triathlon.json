@@ -1,0 +1,88 @@
+{
+  "id": "https://lake-tri.example/2027",
+  "name": "Lake Triathlon",
+  "startDate": "2027-06-20",
+  "timeZone": "Europe/Bucharest",
+  "eventStatus": "EventScheduled",
+  "sport": "Triathlon",
+  "races": [
+    {
+      "id": "https://lake-tri.example/2027/olympic",
+      "name": "Olympic",
+      "sport": "Triathlon",
+      "distance": {
+        "value": 51.5,
+        "unitCode": "KMT"
+      },
+      "segments": [
+        {
+          "discipline": "swimming",
+          "distance": {
+            "value": 1.5,
+            "unitCode": "KMT"
+          }
+        },
+        {
+          "discipline": "cycling",
+          "distance": {
+            "value": 40,
+            "unitCode": "KMT"
+          }
+        },
+        {
+          "discipline": "running",
+          "distance": {
+            "value": 10,
+            "unitCode": "KMT"
+          }
+        }
+      ]
+    }
+  ],
+  "registrationOptions": [
+    {
+      "id": "https://lake-tri.example/2027/olympic/individual",
+      "race": {
+        "ref": "https://lake-tri.example/2027/olympic"
+      },
+      "name": "Individual",
+      "eligibility": {
+        "requirements": [
+          {
+            "type": "federationLicence",
+            "required": true
+          }
+        ]
+      },
+      "offers": [
+        {
+          "price": {
+            "value": "80.00",
+            "currency": "EUR"
+          }
+        }
+      ]
+    },
+    {
+      "id": "https://lake-tri.example/2027/olympic/relay",
+      "race": {
+        "ref": "https://lake-tri.example/2027/olympic"
+      },
+      "name": "Three-person relay",
+      "participation": "relay",
+      "teamSize": {
+        "min": 3,
+        "max": 3
+      },
+      "offers": [
+        {
+          "price": {
+            "value": "150.00",
+            "currency": "EUR"
+          },
+          "priceBasis": "team"
+        }
+      ]
+    }
+  ]
+}

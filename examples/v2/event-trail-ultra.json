@@ -1,0 +1,85 @@
+{
+  "id": "https://mountain.example/2027",
+  "name": "Mountain Ultra",
+  "startDate": "2027-09-04",
+  "timeZone": "Europe/Bucharest",
+  "eventStatus": "EventScheduled",
+  "races": [
+    {
+      "id": "https://mountain.example/2027/100k",
+      "name": "100K Ultra",
+      "sport": "Running",
+      "discipline": "Trail running",
+      "distance": {
+        "value": 100,
+        "unitCode": "KMT"
+      },
+      "startTime": "2027-09-04T05:00:00+03:00",
+      "course": {
+        "topology": "loop",
+        "surfaces": [
+          "trail"
+        ],
+        "elevationGain": {
+          "value": 6500,
+          "unitCode": "MTR"
+        },
+        "elevationLoss": {
+          "value": 6500,
+          "unitCode": "MTR"
+        },
+        "route": {
+          "url": "https://mountain.example/100k.gpx",
+          "mediaType": "application/gpx+xml"
+        },
+        "certifications": [
+          {
+            "body": "ITRA",
+            "value": "5"
+          }
+        ]
+      },
+      "cutoffs": [
+        {
+          "checkpoint": "Pass",
+          "distance": {
+            "value": 50,
+            "unitCode": "KMT"
+          },
+          "timeLimit": "PT12H"
+        }
+      ],
+      "timeLimit": "PT26H",
+      "capacity": 400,
+      "waitlistPolicy": {
+        "enabled": true
+      },
+      "eligibility": {
+        "ageRules": [
+          {
+            "minAge": 18
+          }
+        ],
+        "prerequisites": [
+          "Finish of an ultra of 50 km or more"
+        ],
+        "requirements": [
+          {
+            "type": "medicalCertificate",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://mountain.example/2027/24h",
+      "name": "24-hour loop",
+      "sport": "Running",
+      "duration": "PT24H",
+      "startTime": "2027-09-04T10:00:00+03:00",
+      "course": {
+        "topology": "multi-lap"
+      }
+    }
+  ]
+}
