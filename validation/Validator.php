@@ -115,10 +115,16 @@ class Validator
         $targets = array_merge($races, $options);
         foreach (['products', 'questions', 'waivers'] as $list) {
             $this->ids($event->$list ?? [], $errors);
+        }
+        foreach (['products', 'questions', 'waivers', 'services', 'policies', 'schedule'] as $list) {
             foreach ($event->$list ?? [] as $item) {
                 foreach ($item->appliesTo ?? [] as $target) {
                     if (!in_array($target->ref, $targets, true)) {
-                        $errors[] = sprintf('%s applies to an unknown entity: %s', $item->id, $target->ref);
+                        $errors[] = sprintf(
+                            '%s applies to an unknown entity: %s',
+                            $item->id ?? 'An entry of ' . $list,
+                            $target->ref
+                        );
                     }
                 }
             }

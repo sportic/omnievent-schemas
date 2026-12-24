@@ -68,8 +68,33 @@ class ValidatorTest extends AbstractTest
                 fn($f) => $f->events[0]->registrationOptions[0]->race->ref = 'https://citymarathon.example/nope',
                 'unknown race',
             ],
+            'service of an unknown race' => [
+                fn($f) => $f->events[0]->services[1]->appliesTo[0]->ref = 'https://citymarathon.example/nope',
+                'An entry of services applies to an unknown entity',
+            ],
+            'refund above the full price' => [
+                fn($f) => $f->events[0]->policies[0]->refundPercentage = 150,
+                'refundPercentage',
+            ],
+            'unknown course profile' => [fn($f) => $f->events[0]->races[0]->course->profile = 'easy', 'profile'],
             'repeated id' => [fn($f) => $f->events[0]->races[1]->id = $f->events[0]->races[0]->id, 'Id used twice'],
         ];
+    }
+
+    public function test_open_values_are_allowed()
+    {
+        $feed = json_decode($this->example('feed'));
+        $feed->events[0]->sportType = 'snowshoeing';
+        $feed->events[0]->services[0]->type = 'sauna';
+
+        self::assertSame([], (new Validator())->validate(json_encode($feed)));
+    }
+
+    public function test_version_2_0_file_is_valid()
+    {
+        $feed = file_get_contents(TEST_FIXTURE_PATH . '/samples/v2/feed-2.0.json');
+
+        self::assertSame([], (new Validator())->validate($feed));
     }
 
     public function test_unknown_properties_are_allowed()

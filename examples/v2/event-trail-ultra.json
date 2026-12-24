@@ -32,11 +32,10 @@
           "url": "https://mountain.example/100k.gpx",
           "mediaType": "application/gpx+xml"
         },
-        "certifications": [
-          {
-            "body": "ITRA",
-            "value": "5"
-          }
+        "profile": "mountainous",
+        "environments": [
+          "mountain",
+          "forest"
         ]
       },
       "cutoffs": [
@@ -69,7 +68,33 @@
             "required": true
           }
         ]
-      }
+      },
+      "sportType": "trailRunning",
+      "equipment": [
+        {
+          "name": "Survival blanket",
+          "rule": "mandatory"
+        },
+        {
+          "name": "Headlamp",
+          "rule": "mandatory"
+        },
+        {
+          "name": "Poles",
+          "rule": "allowed"
+        }
+      ],
+      "aidStationCount": 8,
+      "qualifiesFor": [
+        {
+          "name": "ITRA",
+          "points": 5
+        },
+        {
+          "name": "UTMB Index",
+          "category": "100K"
+        }
+      ]
     },
     {
       "id": "https://mountain.example/2027/24h",
@@ -79,7 +104,9 @@
       "startTime": "2027-09-04T10:00:00+03:00",
       "course": {
         "topology": "multi-lap"
-      }
+      },
+      "sportType": "trailRunning"
     }
-  ]
+  ],
+  "dateConfirmed": false
 }

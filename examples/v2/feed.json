@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "2.1",
   "url": "https://citymarathon.example/omnievent.json",
   "dateModified": "2027-01-12T09:30:00+02:00",
   "generator": "OmniEvent example",
@@ -102,6 +102,11 @@
               {
                 "body": "AIMS"
               }
+            ],
+            "profile": "flat",
+            "environments": [
+              "urban",
+              "park"
             ]
           },
           "eligibility": {
@@ -128,7 +133,57 @@
                 }
               ]
             }
-          ]
+          ],
+          "sportType": "running",
+          "competitive": true,
+          "finishLocation": {
+            "name": "Arcul de Triumf"
+          },
+          "aidStations": [
+            {
+              "distance": {
+                "value": 5,
+                "unitCode": "KMT"
+              },
+              "provides": [
+                "water",
+                "food"
+              ]
+            },
+            {
+              "distance": {
+                "value": 10,
+                "unitCode": "KMT"
+              },
+              "provides": [
+                "water",
+                "food"
+              ]
+            },
+            {
+              "distance": {
+                "value": 15,
+                "unitCode": "KMT"
+              },
+              "provides": [
+                "water",
+                "food"
+              ]
+            }
+          ],
+          "pacers": [
+            {
+              "targetTime": "PT1H30M"
+            },
+            {
+              "targetTime": "PT2H"
+            }
+          ],
+          "accessibility": [
+            "wheelchair",
+            "visuallyImpaired"
+          ],
+          "dogsAllowed": false
         },
         {
           "id": "https://citymarathon.example/2027/relay",
@@ -162,7 +217,8 @@
                 "unitCode": "KMT"
               }
             }
-          ]
+          ],
+          "sportType": "running"
         },
         {
           "id": "https://citymarathon.example/2027/kids",
@@ -185,8 +241,16 @@
                 "maxAge": 12,
                 "ageCalculationDate": "2027-12-31"
               }
+            ],
+            "requirements": [
+              {
+                "type": "parentalConsent",
+                "required": true
+              }
             ]
-          }
+          },
+          "sportType": "running",
+          "competitive": false
         }
       ],
       "registrationOptions": [
@@ -244,8 +308,20 @@
                   "included": true
                 }
               ]
+            },
+            {
+              "id": "https://citymarathon.example/2027/half/individual/on-site",
+              "name": "La fața locului",
+              "price": {
+                "value": "60.00",
+                "currency": "EUR"
+              },
+              "salesChannel": "onSite",
+              "validFrom": "2027-05-15T10:00:00+03:00",
+              "validThrough": "2027-05-15T20:00:00+03:00"
             }
-          ]
+          ],
+          "entryMethod": "open"
         },
         {
           "id": "https://citymarathon.example/2027/relay/corporate",
@@ -296,7 +372,8 @@
             }
           },
           "startTime": "2027-05-15T10:00:00+03:00",
-          "endTime": "2027-05-15T20:00:00+03:00"
+          "endTime": "2027-05-15T20:00:00+03:00",
+          "type": "bibPickup"
         }
       ],
       "products": [
@@ -327,6 +404,21 @@
           "appliesTo": [
             {
               "ref": "https://citymarathon.example/2027/half"
+            }
+          ],
+          "type": "merchandise"
+        },
+        {
+          "id": "https://citymarathon.example/2027/products/insurance",
+          "name": "Asigurare de anulare",
+          "type": "insurance",
+          "offers": [
+            {
+              "price": {
+                "value": "4.00",
+                "currency": "EUR"
+              },
+              "priceBasis": "participant"
             }
           ]
         }
@@ -365,7 +457,78 @@
         "https://citymarathon.example/ns": {
           "charityPartner": "Hospice"
         }
-      }
+      },
+      "sportType": "running",
+      "tags": [
+        "caritabil",
+        "oraș"
+      ],
+      "editionNumber": 12,
+      "participantRange": {
+        "min": 5000,
+        "max": 9999
+      },
+      "circuits": [
+        {
+          "name": "Road Cup",
+          "season": "2027"
+        }
+      ],
+      "charities": [
+        {
+          "name": "Hospice",
+          "url": "https://hospice.example/"
+        }
+      ],
+      "services": [
+        {
+          "type": "finisherMedal"
+        },
+        {
+          "type": "chipTiming",
+          "appliesTo": [
+            {
+              "ref": "https://citymarathon.example/2027/half"
+            }
+          ]
+        },
+        {
+          "type": "bagDrop"
+        },
+        {
+          "type": "medicalAssistance"
+        },
+        {
+          "type": "toilets"
+        }
+      ],
+      "policies": [
+        {
+          "type": "refund",
+          "allowed": true,
+          "deadline": "2027-03-01T00:00:00+02:00",
+          "refundPercentage": 50
+        },
+        {
+          "type": "transfer",
+          "allowed": true,
+          "deadline": "2027-05-01T00:00:00+03:00",
+          "fee": {
+            "value": "5.00",
+            "currency": "EUR"
+          }
+        },
+        {
+          "type": "deferral",
+          "allowed": false
+        }
+      ],
+      "travel": [
+        {
+          "mode": "train",
+          "description": "Metrou, stația Izvor."
+        }
+      ]
     }
   ]
 }

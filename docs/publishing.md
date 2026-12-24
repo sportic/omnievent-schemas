@@ -19,7 +19,7 @@ The file is a [feed](v2.md#feed). The suggested address is `/omnievent.json` at 
 
 ```json
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "2.1",
   "url": "https://citymarathon.example/omnievent.json",
   "dateModified": "2027-01-12T09:30:00+02:00",
   "events": [
@@ -80,7 +80,7 @@ Split the events over several files and publish an index in the same format, wit
 
 ```json
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "2.1",
   "url": "https://calendar.example/omnievent.json",
   "dateModified": "2027-01-12T09:30:00Z",
   "feeds": [
