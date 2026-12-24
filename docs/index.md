@@ -83,6 +83,7 @@ Validate it instantly against the [Event schema](https://raw.githubusercontent.c
 - [Platform field crosswalk](crosswalk.md)
 - [Platform capabilities and API boundaries](platform-capabilities.md)
 - [Platform model evidence](research/platform-models.md)
+- [What race calendars show](research/calendars.md)
 - [Research gaps](research/gaps.md)
 - [Architecture decision records](decisions/)
 

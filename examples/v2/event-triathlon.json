@@ -20,7 +20,8 @@
           "distance": {
             "value": 1.5,
             "unitCode": "KMT"
-          }
+          },
+          "waterType": "lake"
         },
         {
           "discipline": "cycling",
@@ -36,7 +37,8 @@
             "unitCode": "KMT"
           }
         }
-      ]
+      ],
+      "sportType": "triathlon"
     }
   ],
   "registrationOptions": [
@@ -84,5 +86,6 @@
         }
       ]
     }
-  ]
+  ],
+  "sportType": "triathlon"
 }
