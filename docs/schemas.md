@@ -7,6 +7,8 @@ permalink: /schemas/
 
 # Schemas & Examples
 
+> This page covers the v1 schemas, which no longer change. New work should use [v2](v2.md).
+
 All schemas are published as JSON Schema Draft-07 documents and hosted on GitHub. They can be referenced directly via URL in any JSON Schema validator.
 
 ---

@@ -1,0 +1,33 @@
+#!/usr/bin/env php
+<?php
+
+use Sportic\OmniEvent\Validation\Validator;
+
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+$file = $argv[1] ?? null;
+$type = $argv[2] ?? Validator::FEED;
+if ($file === null || !in_array($type, [Validator::FEED, Validator::EVENT, Validator::ORDER], true)) {
+    fwrite(STDERR, "Usage: omnievent-validate <file> [feed|event|order]\n");
+    exit(2);
+}
+
+$json = @file_get_contents($file);
+if ($json === false) {
+    fwrite(STDERR, "Cannot read $file\n");
+    exit(2);
+}
+
+$errors = (new Validator())->validate($json, $type);
+foreach ($errors as $error) {
+    fwrite(STDERR, $error . "\n");
+}
+if ($errors) {
+    exit(1);
+}
+echo "$file is a valid OmniEvent $type\n";

@@ -71,8 +71,9 @@ class Event extends AbstractStructure
         $properties->endDate->format = Format::DATE;
 
         $properties->eventStatus = Schema::string();
-        $properties->eventStatus->setDefault(EventStatus::EventScheduled);
-        $properties->eventStatus->setEnum(EventStatus::$values);
+        // The published v1 schema uses bare tokens, while the constants are full schema.org addresses
+        $properties->eventStatus->setDefault(basename(EventStatus::EventScheduled));
+        $properties->eventStatus->setEnum(array_map('basename', EventStatus::$values));
 
         $properties->url = Schema::string();
         $properties->url->format = Format::URI;

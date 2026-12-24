@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-These records capture Phase 1 recommendations for review. All are **proposed**, not approved implementation requirements.
+These records explain the choices behind the v2 schemas.
 
 | ADR | Topic |
 |---|---|
@@ -15,3 +15,4 @@ These records capture Phase 1 recommendations for review. All are **proposed**, 
 | [0009](0009-schema-version.md) | Schema dialect and versioning |
 | [0010](0010-php-reference-architecture.md) | PHP reference architecture |
 | [0011](0011-extensions-and-versioning.md) | Extensions and synchronization metadata |
+| [0012](0012-publishing-and-discovery.md) | Publishing and discovery of event files |

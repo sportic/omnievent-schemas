@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "2.0",
+  "id": "urn:omnievent:worldsmarathons:order:2024-1569949",
+  "dateCreated": "2024-08-23T10:54:34Z",
+  "status": "confirmed",
+  "event": {
+    "externalIdentifiers": [
+      {
+        "system": "urn:omnievent:platform:worldsmarathons:edition",
+        "value": "20240725030318653"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "urn:omnievent:worldsmarathons:order:2024-1569949:participant:1",
+      "givenName": "Jane",
+      "familyName": "Doe",
+      "email": "jane@example.com",
+      "telephone": "+40700000001",
+      "birthDate": "1990-12-31",
+      "gender": "F",
+      "nationality": "RO",
+      "emergencyContact": {
+        "name": "John Doe",
+        "telephone": "+40700000002"
+      }
+    }
+  ],
+  "registrations": [
+    {
+      "id": "urn:omnievent:worldsmarathons:order:2024-1569949:registration:1",
+      "status": "confirmed",
+      "participant": {
+        "ref": "urn:omnievent:worldsmarathons:order:2024-1569949:participant:1"
+      },
+      "race": {
+        "name": "Bucegi Trail 58K (3343m+)",
+        "externalIdentifiers": [
+          {
+            "system": "urn:omnievent:platform:worldsmarathons:product",
+            "value": "CT-20240725030318653-2"
+          }
+        ]
+      },
+      "answers": [
+        {
+          "question": {
+            "name": "T-shirt size"
+          },
+          "value": "M"
+        }
+      ]
+    }
+  ],
+  "lineItems": [
+    {
+      "registration": {
+        "ref": "urn:omnievent:worldsmarathons:order:2024-1569949:registration:1"
+      },
+      "amount": {
+        "value": "49.50",
+        "currency": "EUR"
+      }
+    }
+  ],
+  "total": {
+    "value": "49.50",
+    "currency": "EUR"
+  },
+  "externalIdentifiers": [
+    {
+      "system": "urn:omnievent:platform:worldsmarathons:order",
+      "value": "2024-1569949"
+    }
+  ]
+}

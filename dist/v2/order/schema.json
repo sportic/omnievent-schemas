@@ -1,0 +1,334 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/order/schema.json",
+  "title": "OmniEvent registration order",
+  "description": "One checkout with its participants and entries. Private: sent between systems that agreed to it, never published.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "dateCreated",
+    "status",
+    "event",
+    "participants",
+    "registrations",
+    "total"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/schemaVersion"
+    },
+    "id": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+    },
+    "dateCreated": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+    },
+    "dateModified": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "cancelled",
+        "partiallyRefunded",
+        "refunded"
+      ]
+    },
+    "event": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/participant"
+      },
+      "minItems": 1
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/registration"
+      },
+      "minItems": 1
+    },
+    "lineItems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "amount"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "registration": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+          },
+          "product": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+          },
+          "offer": {
+            "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+          },
+          "quantity": {
+            "description": "Defaults to 1.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "amount": {
+            "description": "Total of the line, after its own discount.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+              }
+            ]
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "registration"
+            ]
+          },
+          {
+            "required": [
+              "product"
+            ]
+          },
+          {
+            "required": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    "discounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "amount"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "amount": {
+            "description": "Positive amount taken off.",
+            "allOf": [
+              {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "total": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/money"
+    },
+    "externalIdentifiers": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+    },
+    "extensions": {
+      "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+    }
+  },
+  "definitions": {
+    "participant": {
+      "type": "object",
+      "required": [
+        "id",
+        "givenName",
+        "familyName"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "givenName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "familyName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "telephone": {
+          "description": "E.164, such as +40712345678.",
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{4,14}$"
+        },
+        "birthDate": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/date"
+        },
+        "gender": {
+          "description": "Value given to the source platform, unchanged.",
+          "type": "string"
+        },
+        "nationality": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/country"
+        },
+        "address": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/address"
+        },
+        "club": {
+          "type": "string"
+        },
+        "emergencyContact": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "relationship": {
+              "type": "string"
+            },
+            "telephone": {
+              "type": "string",
+              "pattern": "^\\+[1-9]\\d{4,14}$"
+            },
+            "email": {
+              "type": "string",
+              "format": "email"
+            }
+          }
+        },
+        "externalIdentifiers": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+        },
+        "extensions": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "participant",
+        "race"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "confirmed",
+            "waitlisted",
+            "cancelled",
+            "transferred"
+          ]
+        },
+        "participant": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/reference"
+        },
+        "race": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+        },
+        "registrationOption": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+        },
+        "team": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/id"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "captain": {
+              "description": "True when this participant leads the team.",
+              "type": "boolean"
+            }
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "question",
+              "value"
+            ],
+            "properties": {
+              "question": {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+              },
+              "value": {
+                "description": "Text, number or boolean; a list for multiple choice. For a choice, the option id when known, otherwise its label.",
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "array"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "consents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "waiver",
+              "accepted"
+            ],
+            "properties": {
+              "waiver": {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/sourceReference"
+              },
+              "version": {
+                "type": "string"
+              },
+              "accepted": {
+                "type": "boolean"
+              },
+              "acceptedAt": {
+                "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/instant"
+              }
+            }
+          }
+        },
+        "externalIdentifiers": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/externalIdentifiers"
+        },
+        "extensions": {
+          "$ref": "https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/v2/common/schema.json#/definitions/extensions"
+        }
+      }
+    }
+  }
+}

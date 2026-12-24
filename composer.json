@@ -11,7 +11,8 @@
   "autoload": {
     "psr-4": {
       "Sportic\\OmniEvent\\Models\\": "models",
-      "Sportic\\OmniEvent\\Structure\\": "structure"
+      "Sportic\\OmniEvent\\Structure\\": "structure",
+      "Sportic\\OmniEvent\\Validation\\": "validation"
     }
   },
   "autoload-dev": {
@@ -20,10 +21,15 @@
     }
   },
   "require": {
-    "spatie/schema-org": "^3.23"
-  },
-  "require-dev": {
+    "php": "^8.0",
     "ext-json": "*",
+    "spatie/schema-org": "^3.23",
+    "swaggest/json-schema": "^0.12.43"
+  },
+  "bin": [
+    "bin/omnievent-validate"
+  ],
+  "require-dev": {
     "swaggest/json-schema-maker": "^0.3.5",
     "bytic/phpqatools": "^1.0"
   },

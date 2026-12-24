@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "2.0",
+  "url": "https://citymarathon.example/omnievent.json",
+  "dateModified": "2027-01-12T09:30:00+02:00",
+  "generator": "OmniEvent example",
+  "publisher": {
+    "name": "City Marathon Association",
+    "url": "https://citymarathon.example/"
+  },
+  "events": [
+    {
+      "id": "https://citymarathon.example/2027",
+      "dateModified": "2027-01-12T09:30:00+02:00",
+      "name": "Maratonul Orașului 2027",
+      "description": "Alergare pe șosea pentru toată comunitatea.",
+      "url": "https://citymarathon.example/2027/",
+      "language": "ro",
+      "translations": {
+        "en": {
+          "name": "City Marathon 2027",
+          "description": "A road running weekend for the whole community."
+        }
+      },
+      "startDate": "2027-05-15",
+      "endDate": "2027-05-16",
+      "timeZone": "Europe/Bucharest",
+      "eventStatus": "EventScheduled",
+      "eventAttendanceMode": "OfflineEventAttendanceMode",
+      "sport": "Running",
+      "series": {
+        "id": "https://citymarathon.example/",
+        "name": "Maratonul Orașului"
+      },
+      "location": {
+        "name": "Piața Constituției",
+        "address": {
+          "addressLocality": "București",
+          "addressCountry": "RO"
+        },
+        "geo": {
+          "latitude": 44.4275,
+          "longitude": 26.0875
+        }
+      },
+      "organizer": {
+        "name": "City Marathon Association",
+        "url": "https://citymarathon.example/",
+        "email": "contact@citymarathon.example"
+      },
+      "images": [
+        "https://citymarathon.example/media/2027-cover.jpg"
+      ],
+      "registrationUrl": "https://citymarathon.example/2027/register",
+      "registrationWindow": {
+        "opensAt": "2026-11-01T10:00:00+02:00",
+        "closesAt": "2027-05-10T23:59:59+03:00"
+      },
+      "races": [
+        {
+          "id": "https://citymarathon.example/2027/half",
+          "name": "Semimaraton",
+          "translations": {
+            "en": {
+              "name": "Half marathon"
+            }
+          },
+          "url": "https://citymarathon.example/2027/half",
+          "sport": "Running",
+          "discipline": "Road running",
+          "distance": {
+            "value": 21.0975,
+            "unitCode": "KMT"
+          },
+          "startTime": "2027-05-16T08:00:00+03:00",
+          "participation": "solo",
+          "capacity": 5000,
+          "timeLimit": "PT3H",
+          "waves": [
+            {
+              "name": "A",
+              "startTime": "2027-05-16T08:00:00+03:00"
+            },
+            {
+              "name": "B",
+              "startTime": "2027-05-16T08:10:00+03:00"
+            }
+          ],
+          "course": {
+            "topology": "loop",
+            "surfaces": [
+              "road"
+            ],
+            "elevationGain": {
+              "value": 85,
+              "unitCode": "MTR"
+            },
+            "route": {
+              "url": "https://citymarathon.example/2027/half.gpx",
+              "mediaType": "application/gpx+xml"
+            },
+            "certifications": [
+              {
+                "body": "AIMS"
+              }
+            ]
+          },
+          "eligibility": {
+            "ageRules": [
+              {
+                "minAge": 18,
+                "ageCalculationDate": "2027-05-16"
+              }
+            ]
+          },
+          "categories": [
+            {
+              "name": "Feminin 35-39",
+              "translations": {
+                "en": {
+                  "name": "Women 35-39"
+                }
+              },
+              "division": "women",
+              "ageRules": [
+                {
+                  "minAge": 35,
+                  "maxAge": 39
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "https://citymarathon.example/2027/relay",
+          "name": "Ștafeta maraton",
+          "translations": {
+            "en": {
+              "name": "Marathon relay"
+            }
+          },
+          "sport": "Running",
+          "distance": {
+            "value": 42.195,
+            "unitCode": "KMT"
+          },
+          "startTime": "2027-05-16T07:30:00+03:00",
+          "participation": "relay",
+          "segments": [
+            {
+              "name": "1",
+              "discipline": "running",
+              "distance": {
+                "value": 21.1,
+                "unitCode": "KMT"
+              }
+            },
+            {
+              "name": "2",
+              "discipline": "running",
+              "distance": {
+                "value": 21.095,
+                "unitCode": "KMT"
+              }
+            }
+          ]
+        },
+        {
+          "id": "https://citymarathon.example/2027/kids",
+          "name": "Cursa copiilor",
+          "translations": {
+            "en": {
+              "name": "Children's race"
+            }
+          },
+          "sport": "Running",
+          "distance": {
+            "value": 1,
+            "unitCode": "KMT"
+          },
+          "startTime": "2027-05-15T11:00:00+03:00",
+          "eligibility": {
+            "ageRules": [
+              {
+                "minAge": 6,
+                "maxAge": 12,
+                "ageCalculationDate": "2027-12-31"
+              }
+            ]
+          }
+        }
+      ],
+      "registrationOptions": [
+        {
+          "id": "https://citymarathon.example/2027/half/individual",
+          "race": {
+            "ref": "https://citymarathon.example/2027/half"
+          },
+          "name": "Individual",
+          "url": "https://citymarathon.example/2027/register?race=half",
+          "participation": "solo",
+          "availability": "InStock",
+          "includes": [
+            "Medalie",
+            "Cronometraj"
+          ],
+          "offers": [
+            {
+              "id": "https://citymarathon.example/2027/half/individual/early",
+              "name": "Early bird",
+              "price": {
+                "value": "35.00",
+                "currency": "EUR"
+              },
+              "validFrom": "2026-11-01T10:00:00+02:00",
+              "validThrough": "2027-01-31T23:59:59+02:00",
+              "availability": "LimitedAvailability",
+              "quantity": 500
+            },
+            {
+              "id": "https://citymarathon.example/2027/half/individual/regular",
+              "name": "Standard",
+              "price": {
+                "value": "45.00",
+                "currency": "EUR"
+              },
+              "validFrom": "2027-02-01T00:00:00+02:00",
+              "validThrough": "2027-05-10T23:59:59+03:00",
+              "availability": "InStock",
+              "priceComponents": [
+                {
+                  "type": "base",
+                  "amount": {
+                    "value": "42.00",
+                    "currency": "EUR"
+                  },
+                  "included": true
+                },
+                {
+                  "type": "processingFee",
+                  "amount": {
+                    "value": "3.00",
+                    "currency": "EUR"
+                  },
+                  "included": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "https://citymarathon.example/2027/relay/corporate",
+          "race": {
+            "ref": "https://citymarathon.example/2027/relay"
+          },
+          "name": "Echipă corporate",
+          "participation": "relay",
+          "teamType": "corporate",
+          "teamSize": {
+            "min": 2,
+            "max": 2
+          },
+          "offers": [
+            {
+              "price": {
+                "value": "120.00",
+                "currency": "EUR"
+              },
+              "priceBasis": "team",
+              "availability": "InStock"
+            }
+          ]
+        },
+        {
+          "id": "https://citymarathon.example/2027/kids/individual",
+          "race": {
+            "ref": "https://citymarathon.example/2027/kids"
+          },
+          "name": "Copii",
+          "offers": [
+            {
+              "price": {
+                "value": "0.00",
+                "currency": "EUR"
+              },
+              "availability": "InStock"
+            }
+          ]
+        }
+      ],
+      "schedule": [
+        {
+          "name": "Ridicare kituri",
+          "translations": {
+            "en": {
+              "name": "Bib pickup"
+            }
+          },
+          "startTime": "2027-05-15T10:00:00+03:00",
+          "endTime": "2027-05-15T20:00:00+03:00"
+        }
+      ],
+      "products": [
+        {
+          "id": "https://citymarathon.example/2027/products/shirt",
+          "name": "Tricou tehnic",
+          "variants": [
+            {
+              "id": "https://citymarathon.example/2027/products/shirt/s",
+              "name": "S",
+              "availability": "SoldOut"
+            },
+            {
+              "id": "https://citymarathon.example/2027/products/shirt/m",
+              "name": "M",
+              "availability": "InStock"
+            }
+          ],
+          "offers": [
+            {
+              "price": {
+                "value": "18.00",
+                "currency": "EUR"
+              },
+              "priceBasis": "item"
+            }
+          ],
+          "appliesTo": [
+            {
+              "ref": "https://citymarathon.example/2027/half"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "https://citymarathon.example/2027/questions/club",
+          "text": "Club sportiv",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "waivers": [
+        {
+          "id": "https://citymarathon.example/2027/waivers/liability",
+          "name": "Declarație pe propria răspundere",
+          "version": "2027-1",
+          "url": "https://citymarathon.example/2027/waiver",
+          "required": true
+        }
+      ],
+      "links": [
+        {
+          "rel": "rules",
+          "url": "https://citymarathon.example/2027/rules",
+          "title": "Regulament"
+        }
+      ],
+      "externalIdentifiers": [
+        {
+          "system": "urn:omnievent:platform:worldsmarathons",
+          "value": "city-marathon-2027"
+        }
+      ],
+      "extensions": {
+        "https://citymarathon.example/ns": {
+          "charityPartner": "Hospice"
+        }
+      }
+    }
+  ]
+}

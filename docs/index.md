@@ -29,13 +29,15 @@ This means:
 
 Omnievent Schemas defines a **common JSON Schema vocabulary** for the core data objects of endurance events:
 
-| Current published schema | Covers |
-|--------------------------|--------|
-| **Event** | Name, description, date-only start/end, status, URL, races |
-| **Race** | Name, start time, participation type (solo / team / relay) |
-| **Course** | Topology |
+| Schema | Covers |
+|--------|--------|
+| **Feed** | The file an event site publishes, with its last update and its events |
+| **Event** | Dates, place, organizer, races, program, extras, questions, waivers |
+| **Race** and **Course** | Distance, start, waves, segments, cutoffs, eligibility, categories, route |
+| **Registration option** | Ways to enter a race, team sizes, price tiers and fees |
+| **Order** | Participants, entries and totals sent privately between platforms |
 
-PHP Schema.org models also cover registration-related types, but participant, registration, order and question models do not currently have corresponding published JSON Schemas.
+Start with [the v2 format](v2.md) and [how to publish and read a file](publishing.md). The smaller v1 schemas stay available at their old addresses.
 
 Built on [JSON Schema Draft-07](https://json-schema.org/draft-07/json-schema-release-notes.html) and inspired by [Schema.org/Event](https://schema.org/Event), the vocabulary is intentionally **minimal, extensible, and language-agnostic**.
 
@@ -75,9 +77,7 @@ Your registration data, emergency contacts, and race history travel with you —
 
 Validate it instantly against the [Event schema](https://raw.githubusercontent.com/sportic/omnievent-schemas/main/dist/event/schema.json).
 
-## Phase 1 architecture proposal
-
-The registration and endurance-sport expansion is in the research and approval phase. The documents below are proposals, not implemented schemas or adapter guarantees:
+## Background
 
 - [Canonical architecture and example payloads](architecture.md)
 - [Platform field crosswalk](crosswalk.md)
